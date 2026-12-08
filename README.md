@@ -2,7 +2,7 @@
 
 Bilingual (ES/EN) portfolio of UX/UI design and frontend work.
 
-**Live:** https://portafolio-web-beta-two.vercel.app
+**Live:** https://julianamejia.vercel.app
 
 ## Stack
 
