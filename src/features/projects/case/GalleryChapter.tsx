@@ -1,0 +1,80 @@
+import { useTranslation } from 'react-i18next'
+import type { Language } from '../../../shared/i18n'
+import type { ProjectImage } from '../projects'
+import { BrowserFrame } from './BrowserFrame'
+import type { GalleryChapter as Chapter } from './groupGallery'
+
+function GalleryImage({ image, lang, url }: { image: ProjectImage; lang: Language; url?: string }) {
+  const alt = image.alt[lang]
+
+  if (image.kind === 'page') {
+    return (
+      <figure data-reveal>
+        <BrowserFrame src={image.src} alt={alt} url={url} />
+        <figcaption className="mx-auto mt-4 max-w-5xl text-sm text-ink/60">{alt}</figcaption>
+      </figure>
+    )
+  }
+
+  if (image.kind === 'mockup') {
+    return (
+      <figure data-reveal>
+        <img src={image.src} alt={alt} loading="lazy" className="mx-auto max-h-[85svh] w-auto max-w-full" />
+        <figcaption className="mt-4 text-center text-sm text-ink/60">{alt}</figcaption>
+      </figure>
+    )
+  }
+
+  return (
+    <figure data-reveal>
+      <img src={image.src} alt={alt} loading="lazy" className="w-full rounded-3xl" />
+      <figcaption className="mt-4 text-sm text-ink/60">{alt}</figcaption>
+    </figure>
+  )
+}
+
+interface GalleryChapterProps {
+  chapter: Chapter
+  index: number
+  liveUrl?: string
+}
+
+export function GalleryChapter({ chapter, index, liveUrl }: GalleryChapterProps) {
+  const { t, i18n } = useTranslation()
+  const lang = (i18n.resolvedLanguage ?? 'es') as Language
+  const url = liveUrl?.replace('https://', '')
+
+  return (
+    <section className="mx-auto max-w-7xl px-6 py-16 md:px-12 md:py-24">
+      <div data-reveal className="mb-12 flex items-baseline gap-6 border-b border-ink/10 pb-6">
+        <span className="font-display text-2xl text-lavender">{String(index + 1).padStart(2, '0')}</span>
+        <h2 className="font-display text-5xl md:text-7xl">{t(`sections.${chapter.section}`)}</h2>
+      </div>
+
+      <div className="flex flex-col gap-16">
+        {chapter.blocks.map((block) =>
+          block.type === 'tiles' ? (
+            <div
+              key={block.images[0].src}
+              className="grid grid-cols-2 gap-6 md:grid-cols-3 md:gap-8"
+            >
+              {block.images.map((image) => (
+                <figure key={image.src} data-reveal>
+                  <img
+                    src={image.src}
+                    alt={image.alt[lang]}
+                    loading="lazy"
+                    className="w-full rounded-2xl shadow-xl shadow-ink/5"
+                  />
+                  <figcaption className="mt-3 text-sm text-ink/60">{image.alt[lang]}</figcaption>
+                </figure>
+              ))}
+            </div>
+          ) : (
+            <GalleryImage key={block.image.src} image={block.image} lang={lang} url={url} />
+          ),
+        )}
+      </div>
+    </section>
+  )
+}

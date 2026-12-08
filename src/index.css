@@ -1,0 +1,48 @@
+@import 'tailwindcss';
+
+/* Brand tokens taken from the Behance/Figma portfolio identity. */
+@theme {
+  --color-cream: #fffdeb;
+  --color-lavender: #a78bea;
+  --color-lavender-soft: #d9ccf7;
+  --color-lime: #c8d63b;
+  --color-indigo: #4a40e0;
+  --color-ink: #111111;
+
+  --font-display: 'Italiana', 'Didot', serif;
+  --font-sans: 'Poppins', system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-cream);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection {
+    background-color: var(--color-lavender);
+    color: var(--color-cream);
+  }
+}
+
+/* Hide the native cursor while the custom one is active (mouse users only). */
+html.has-custom-cursor,
+html.has-custom-cursor * {
+  cursor: none !important;
+}
+
+/* Lenis smooth scroll recommended styles. */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis:not(.lenis-autoToggle).lenis-stopped {
+  overflow: clip;
+}
+
+.lenis [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}

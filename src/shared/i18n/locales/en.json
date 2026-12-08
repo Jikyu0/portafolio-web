@@ -1,0 +1,46 @@
+{
+  "nav": {
+    "work": "Work",
+    "about": "About",
+    "contact": "Contact",
+    "language": "Language"
+  },
+  "hero": {
+    "eyebrow": "Portfolio 2026",
+    "title": "Juliana Mejia",
+    "roles": [
+      "UX/UI",
+      "Frontend",
+      "Branding"
+    ],
+    "description": "I design and build digital products that feel as good as they look."
+  },
+  "work": {
+    "title": "Selected work",
+    "viewCase": "View case"
+  },
+  "project": {
+    "back": "Back to work",
+    "notFound": "We couldn't find that project.",
+    "live": "View live site",
+    "code": "View code",
+    "screens": "Screens",
+    "next": "Next project",
+    "role": "Role",
+    "year": "Year",
+    "tools": "Tools",
+    "links": "Links",
+    "scrollHint": "Hover to scroll through the page"
+  },
+  "footer": {
+    "thanks": "Thanks for stopping by",
+    "madeBy": "Designed and built by Juliana Mejia"
+  },
+  "sections": {
+    "brand": "Brand",
+    "research": "Research",
+    "process": "Process",
+    "design": "Design",
+    "showcase": "Showcase"
+  }
+}

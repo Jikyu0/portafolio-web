@@ -1,0 +1,46 @@
+{
+  "nav": {
+    "work": "Proyectos",
+    "about": "Sobre mí",
+    "contact": "Contacto",
+    "language": "Idioma"
+  },
+  "hero": {
+    "eyebrow": "Portafolio 2026",
+    "title": "Juliana Mejia",
+    "roles": [
+      "UX/UI",
+      "Frontend",
+      "Branding"
+    ],
+    "description": "Diseño y desarrollo productos digitales que se sienten tan bien como se ven."
+  },
+  "work": {
+    "title": "Proyectos seleccionados",
+    "viewCase": "Ver caso"
+  },
+  "project": {
+    "back": "Volver a proyectos",
+    "notFound": "No encontramos ese proyecto.",
+    "live": "Ver sitio en vivo",
+    "code": "Ver código",
+    "screens": "Pantallas",
+    "next": "Siguiente proyecto",
+    "role": "Rol",
+    "year": "Año",
+    "tools": "Herramientas",
+    "links": "Links",
+    "scrollHint": "Pasá el mouse para recorrer la página"
+  },
+  "footer": {
+    "thanks": "Gracias por pasar",
+    "madeBy": "Diseñado y desarrollado por Juliana Mejia"
+  },
+  "sections": {
+    "brand": "Marca",
+    "research": "Investigación",
+    "process": "Proceso",
+    "design": "Diseño",
+    "showcase": "Resultado"
+  }
+}
