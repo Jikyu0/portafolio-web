@@ -3,7 +3,9 @@
     "work": "Proyectos",
     "about": "Sobre mí",
     "contact": "Contacto",
-    "language": "Idioma"
+    "language": "Idioma",
+    "menu": "Abrir menú",
+    "closeMenu": "Cerrar menú"
   },
   "hero": {
     "eyebrow": "Portafolio 2026",

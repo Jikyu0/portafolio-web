@@ -17,7 +17,7 @@ export function CaseHero({ project }: { project: Project }) {
       <div className="overflow-hidden">
         <h1
           data-case-title
-          className="mt-6 font-display text-7xl leading-none md:text-[10rem]"
+          className="mt-6 font-display text-[clamp(3.25rem,13vw,10rem)] leading-none"
           style={{ color: project.accent }}
         >
           {project.name}

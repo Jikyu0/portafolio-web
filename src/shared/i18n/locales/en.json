@@ -3,7 +3,9 @@
     "work": "Work",
     "about": "About",
     "contact": "Contact",
-    "language": "Language"
+    "language": "Language",
+    "menu": "Open menu",
+    "closeMenu": "Close menu"
   },
   "hero": {
     "eyebrow": "Portfolio 2026",

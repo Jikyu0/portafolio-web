@@ -48,7 +48,7 @@ export function GalleryChapter({ chapter, index, liveUrl }: GalleryChapterProps)
     <section className="mx-auto max-w-7xl px-6 py-16 md:px-12 md:py-24">
       <div data-reveal className="mb-12 flex items-baseline gap-6 border-b border-ink/10 pb-6">
         <span className="font-display text-2xl text-lavender">{String(index + 1).padStart(2, '0')}</span>
-        <h2 className="font-display text-5xl md:text-7xl">{t(`sections.${chapter.section}`)}</h2>
+        <h2 className="font-display text-[clamp(2.25rem,9vw,4.5rem)] leading-tight">{t(`sections.${chapter.section}`)}</h2>
       </div>
 
       <div className="flex flex-col gap-16">

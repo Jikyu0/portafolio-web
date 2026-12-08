@@ -34,7 +34,7 @@ export function Hero() {
   return (
     <section
       ref={root}
-      className="relative flex min-h-svh flex-col items-center justify-center overflow-hidden px-6 text-center"
+      className="relative flex min-h-svh flex-col items-center justify-center overflow-hidden px-6 pt-24 pb-12 text-center"
     >
       <div className="absolute inset-0">
         {canRender3D && isIdle && !isLowPerformance ? (
@@ -52,7 +52,7 @@ export function Hero() {
         </p>
         <h1
           aria-label={title}
-          className="mt-4 overflow-hidden font-display text-7xl text-lavender md:text-[10rem] md:leading-none"
+          className="mt-4 overflow-hidden font-display text-[clamp(3.5rem,20vw,6rem)] leading-[0.95] text-lavender sm:text-[clamp(5rem,13vw,10rem)]"
         >
           {title.split(' ').map((word, wordIndex) => (
             <span key={wordIndex} aria-hidden>

@@ -53,7 +53,7 @@ export function WorkGrid() {
   return (
     <section ref={root} id="work" aria-labelledby="work-title" className="px-6 py-24 md:px-12">
       <div className="overflow-hidden">
-        <h2 id="work-title" data-work-title className="font-display text-5xl md:text-7xl">
+        <h2 id="work-title" data-work-title className="font-display text-[clamp(2.25rem,10vw,4.5rem)] leading-tight">
           {t('work.title')}
         </h2>
       </div>

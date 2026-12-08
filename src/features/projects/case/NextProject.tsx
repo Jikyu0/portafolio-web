@@ -22,7 +22,7 @@ export function NextProject({ project }: { project: Project }) {
       <span className="relative block text-sm uppercase tracking-[0.3em] text-cream/70">
         {t('project.next')}
       </span>
-      <span className="relative mt-4 block font-display text-6xl md:text-9xl">
+      <span className="relative mt-4 block font-display text-[clamp(2.75rem,11vw,8rem)] leading-none">
         {project.name}
         <span aria-hidden className="ml-4 inline-block transition-transform duration-500 group-hover:translate-x-4">
           →
