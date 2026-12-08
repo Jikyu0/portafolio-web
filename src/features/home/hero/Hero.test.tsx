@@ -25,6 +25,15 @@ describe('Hero', () => {
     expect(screen.getByText('Branding')).toBeInTheDocument()
   })
 
+  it('keeps each word of the name together so it never breaks mid-word', () => {
+    mockMatchMedia(false)
+    render(<Hero />)
+
+    const words = screen.getByRole('heading', { level: 1 }).querySelectorAll('[data-hero-word]')
+    expect([...words].map((word) => word.textContent)).toEqual(['Juliana', 'Mejia'])
+    words.forEach((word) => expect(word).toHaveClass('whitespace-nowrap'))
+  })
+
   it('falls back to static sparkles when WebGL is not available', () => {
     mockMatchMedia(false)
     render(<Hero />)

@@ -40,7 +40,7 @@ export function PhoneStrip({ phones }: { phones: string[] }) {
   )
 
   return (
-    <section ref={section} className="flex min-h-svh items-center overflow-hidden bg-lavender/15">
+    <section ref={section} className="flex items-center overflow-hidden bg-lavender/15 md:min-h-svh">
       <ul
         ref={track}
         aria-label={t('project.screens')}
@@ -49,7 +49,7 @@ export function PhoneStrip({ phones }: { phones: string[] }) {
       >
         {phones.map((src) => (
           <li key={src} className="shrink-0">
-            <img src={src} alt="" loading="lazy" className="aspect-[1/2] h-[70svh] w-auto" />
+            <img src={src} alt="" loading="lazy" className="aspect-[1/2] h-[55svh] w-auto md:h-[70svh]" />
           </li>
         ))}
       </ul>

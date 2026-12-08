@@ -8,8 +8,8 @@ interface BrowserFrameProps {
 }
 
 /**
- * Shows a tall full-page screenshot inside a browser window. Hovering (or focusing)
- * the frame slowly scrolls the page from top to bottom.
+ * Shows a tall full-page screenshot inside a browser window. With a mouse, hovering
+ * (or focusing) slowly scrolls the page; on touch screens the page scrolls by swiping.
  */
 export function BrowserFrame({ src, alt, url }: BrowserFrameProps) {
   const { t } = useTranslation()
@@ -32,12 +32,17 @@ export function BrowserFrame({ src, alt, url }: BrowserFrameProps) {
           </span>
         )}
       </div>
-      <div className="aspect-[16/10]">
+      {/* Mouse users scroll the page by hovering; touch users swipe inside the frame. */}
+      <div
+        data-testid="browser-frame-viewport"
+        data-lenis-prevent
+        className="aspect-[3/4] overflow-y-auto overscroll-contain pointer-fine:aspect-[16/10] pointer-fine:overflow-hidden"
+      >
         <img
           src={src}
           alt={alt}
           loading="lazy"
-          className="h-full w-full object-cover object-top transition-[object-position] duration-[8000ms] ease-in-out group-hover:object-bottom group-focus-visible:object-bottom"
+          className="w-full pointer-fine:h-full pointer-fine:object-cover pointer-fine:object-top pointer-fine:transition-[object-position] pointer-fine:duration-[8000ms] pointer-fine:ease-in-out pointer-fine:group-hover:object-bottom pointer-fine:group-focus-visible:object-bottom"
         />
       </div>
       <p id={hintId} className="sr-only">

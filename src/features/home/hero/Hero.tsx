@@ -54,9 +54,17 @@ export function Hero() {
           aria-label={title}
           className="mt-4 overflow-hidden font-display text-7xl text-lavender md:text-[10rem] md:leading-none"
         >
-          {Array.from(title).map((char, i) => (
-            <span key={i} data-hero-char aria-hidden className="inline-block whitespace-pre">
-              {char}
+          {title.split(' ').map((word, wordIndex) => (
+            <span key={wordIndex} aria-hidden>
+              {wordIndex > 0 && ' '}
+              {/* Words never break internally; the line may only wrap between them. */}
+              <span data-hero-word className="inline-block whitespace-nowrap">
+                {Array.from(word).map((char, charIndex) => (
+                  <span key={charIndex} data-hero-char className="inline-block">
+                    {char}
+                  </span>
+                ))}
+              </span>
             </span>
           ))}
         </h1>
