@@ -237,7 +237,7 @@ export const projects: Project[] = [
       es: 'Tienda online de collares con una experiencia visual atractiva que resalta la identidad de la marca.',
       en: 'An online necklace store with an engaging visual experience that highlights the brand identity.',
     },
-    tools: ['Java', 'HTML', 'CSS', 'Bootstrap'],
+    tools: ['React', 'TypeScript', 'Vite', 'CSS'],
     accent: '#E879B9',
     cover: img('goodheart', 'cover'),
     gallery: [

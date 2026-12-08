@@ -102,6 +102,10 @@ describe('projects catalog', () => {
     expect(getNextProject('goodheart').slug).toBe('menart')
   })
 
+  it('lists the Goodheart stack used in its repository', () => {
+    expect(getProjectBySlug('goodheart')?.tools).toEqual(['React', 'TypeScript', 'Vite', 'CSS'])
+  })
+
   it('returns undefined for an unknown slug', () => {
     expect(getProjectBySlug('does-not-exist')).toBeUndefined()
   })
