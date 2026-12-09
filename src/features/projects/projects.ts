@@ -10,9 +10,14 @@ export type GallerySection = 'brand' | 'research' | 'process' | 'design' | 'show
  * - image: full width (default)
  * - mockup: transparent device mockup, centered and contained
  * - page: tall full-page screenshot, shown in a browser frame that scrolls on hover
- * - tile: phone screen or square creative, laid out in a grid with its neighbours
+ * - tile: phone screen or square creative, in a 3-column grid with its neighbours
+ * - screen: desktop screenshot, in a 2-column grid so it stays readable
+ * - thumb: secondary material (e.g. wireframes), in a compact grid of up to 5 columns
  */
-export type ImageKind = 'image' | 'mockup' | 'page' | 'tile'
+export type ImageKind = 'image' | 'mockup' | 'page' | 'tile' | 'screen' | 'thumb'
+
+/** Kinds laid out together in a grid with their consecutive neighbours of the same kind. */
+export type GridKind = Extract<ImageKind, 'tile' | 'screen' | 'thumb'>
 
 export interface ProjectImage {
   src: string
@@ -134,12 +139,20 @@ export const projects: Project[] = [
     gallery: [
       { src: img('secub', 'logo'), alt: { es: 'Logotipo de SECUB', en: 'SECUB logo' }, section: 'brand' },
       { src: img('secub', 'landing-full'), alt: { es: 'Landing page de SECUB en producción', en: 'SECUB landing page in production' }, section: 'design', kind: 'page' },
+      { src: img('secub', 'competency-mapping'), alt: { es: 'Mapeo de competencias de la malla curricular', en: 'Competency mapping of the curriculum' }, section: 'design', kind: 'screen' },
+      { src: img('secub', 'create-cycle'), alt: { es: 'Creación de un ciclo de medición', en: 'Creating a measurement cycle' }, section: 'design', kind: 'screen' },
+      { src: img('secub', 'cycle-flow'), alt: { es: 'Ciclos de medición con el avance de cada etapa', en: 'Measurement cycles with the progress of each stage' }, section: 'design', kind: 'screen' },
+      { src: img('secub', 'assign-outcomes'), alt: { es: 'Asignación de resultados de aprendizaje a un curso', en: 'Assigning learning outcomes to a course' }, section: 'design', kind: 'screen' },
+      { src: img('secub', 'outcome-measurement'), alt: { es: 'Medición de resultados de aprendizaje por competencia', en: 'Measuring learning outcomes by competency' }, section: 'design', kind: 'screen' },
+      { src: img('secub', 'performance-levels'), alt: { es: 'Calificación de niveles de desempeño por estudiante', en: 'Grading performance levels per student' }, section: 'design', kind: 'screen' },
+      { src: img('secub', 'measurement-results'), alt: { es: 'Resultados de la medición con porcentaje de cumplimiento', en: 'Measurement results with compliance rate' }, section: 'design', kind: 'screen' },
+      { src: img('secub', 'improvement-plan'), alt: { es: 'Carga del plan de mejora', en: 'Uploading the improvement plan' }, section: 'design', kind: 'screen' },
       { src: img('secub', 'colors'), alt: { es: 'Sistema de diseño: colores', en: 'Design system: colors' }, section: 'design' },
-      { src: img('secub', 'wireframe-home'), alt: { es: 'Wireframe de baja fidelidad del home (trabajo en equipo)', en: 'Low-fidelity home wireframe (team work)' }, section: 'process', kind: 'page' },
-      { src: img('secub', 'wireframe-dashboard'), alt: { es: 'Wireframe del dashboard con ciclos de medición (trabajo en equipo)', en: 'Dashboard wireframe with measurement cycles (team work)' }, section: 'process' },
-      { src: img('secub', 'wireframe-results'), alt: { es: 'Resultados por competencia y resultado de aprendizaje (trabajo en equipo)', en: 'Results by competency and learning outcome (team work)' }, section: 'process' },
-      { src: img('secub', 'wireframe-assign-ra'), alt: { es: 'Asignación de resultados de aprendizaje (trabajo en equipo)', en: 'Learning outcome assignment (team work)' }, section: 'process' },
-      { src: img('secub', 'wireframe-cycles'), alt: { es: 'Creación de ciclos de medición (trabajo en equipo)', en: 'Creating measurement cycles (team work)' }, section: 'process' },
+      { src: img('secub', 'wireframe-home'), alt: { es: 'Wireframe de baja fidelidad del home (trabajo en equipo)', en: 'Low-fidelity home wireframe (team work)' }, section: 'process', kind: 'thumb' },
+      { src: img('secub', 'wireframe-dashboard'), alt: { es: 'Wireframe del dashboard con ciclos de medición (trabajo en equipo)', en: 'Dashboard wireframe with measurement cycles (team work)' }, section: 'process', kind: 'thumb' },
+      { src: img('secub', 'wireframe-results'), alt: { es: 'Resultados por competencia y resultado de aprendizaje (trabajo en equipo)', en: 'Results by competency and learning outcome (team work)' }, section: 'process', kind: 'thumb' },
+      { src: img('secub', 'wireframe-assign-ra'), alt: { es: 'Asignación de resultados de aprendizaje (trabajo en equipo)', en: 'Learning outcome assignment (team work)' }, section: 'process', kind: 'thumb' },
+      { src: img('secub', 'wireframe-cycles'), alt: { es: 'Creación de ciclos de medición (trabajo en equipo)', en: 'Creating measurement cycles (team work)' }, section: 'process', kind: 'thumb' },
     ],
     liveUrl: 'https://secub.apps-mind.com/',
   },

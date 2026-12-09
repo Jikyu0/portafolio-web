@@ -30,6 +30,20 @@ describe('groupGallery', () => {
     expect(chapter.blocks[0]).toMatchObject({ type: 'tiles', images: [{ src: 'a' }, { src: 'b' }] })
   })
 
+  it('keeps different grid sizes in separate blocks', () => {
+    const [chapter] = groupGallery([
+      image('screen-a', 'design', 'screen'),
+      image('screen-b', 'design', 'screen'),
+      image('wire-a', 'design', 'thumb'),
+      image('wire-b', 'design', 'thumb'),
+    ])
+
+    expect(chapter.blocks).toMatchObject([
+      { type: 'tiles', kind: 'screen', images: [{ src: 'screen-a' }, { src: 'screen-b' }] },
+      { type: 'tiles', kind: 'thumb', images: [{ src: 'wire-a' }, { src: 'wire-b' }] },
+    ])
+  })
+
   it('returns no chapters for an empty gallery', () => {
     expect(groupGallery([])).toEqual([])
   })

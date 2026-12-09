@@ -157,6 +157,9 @@ describe('projects catalog', () => {
         '/projects/secub/landing-full.webp',
       )
       expect(sections.at(-1)).toBe('process')
+      const wireframes = secub().gallery.filter((image) => image.src.includes('wireframe'))
+      expect(wireframes.every((image) => image.kind === 'thumb')).toBe(true)
+      expect(secub().gallery.filter((image) => image.kind === 'screen').length).toBeGreaterThanOrEqual(6)
       expect(sections.indexOf('process')).toBeGreaterThan(sections.lastIndexOf('design'))
     })
   })

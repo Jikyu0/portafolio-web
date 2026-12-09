@@ -1,8 +1,8 @@
-import type { GallerySection, ProjectImage } from '../projects'
+import type { GallerySection, GridKind, ProjectImage } from '../projects'
 
 export type GalleryBlock =
   | { type: 'single'; image: ProjectImage }
-  | { type: 'tiles'; images: ProjectImage[] }
+  | { type: 'tiles'; kind: GridKind; images: ProjectImage[] }
 
 export interface GalleryChapter {
   section: GallerySection
@@ -11,7 +11,7 @@ export interface GalleryChapter {
 
 /**
  * Splits a gallery into chapters (consecutive images sharing a section) and,
- * inside each chapter, merges consecutive tiles into one grid block.
+ * inside each chapter, merges consecutive images of the same grid kind into one grid block.
  */
 export function groupGallery(gallery: ProjectImage[]): GalleryChapter[] {
   const chapters: GalleryChapter[] = []
@@ -23,15 +23,20 @@ export function groupGallery(gallery: ProjectImage[]): GalleryChapter[] {
       chapters.push(chapter)
     }
 
+    const gridKind = toGridKind(image.kind)
     const lastBlock = chapter.blocks.at(-1)
-    if (image.kind === 'tile' && lastBlock?.type === 'tiles') {
+    if (gridKind && lastBlock?.type === 'tiles' && lastBlock.kind === gridKind) {
       lastBlock.images.push(image)
-    } else if (image.kind === 'tile') {
-      chapter.blocks.push({ type: 'tiles', images: [image] })
+    } else if (gridKind) {
+      chapter.blocks.push({ type: 'tiles', kind: gridKind, images: [image] })
     } else {
       chapter.blocks.push({ type: 'single', image })
     }
   }
 
   return chapters
+}
+
+function toGridKind(kind: ProjectImage['kind']): GridKind | undefined {
+  return kind === 'tile' || kind === 'screen' || kind === 'thumb' ? kind : undefined
 }
