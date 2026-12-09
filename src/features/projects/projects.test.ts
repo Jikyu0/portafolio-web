@@ -124,6 +124,8 @@ describe('projects catalog', () => {
       expect(secub().role.es).toMatch(/branding propio/i)
       expect(secub().role.en).toMatch(/branding by me/i)
       expect(secub().role.es).toMatch(/en equipo/i)
+      expect(secub().role.es).toMatch(/frontend/i)
+      expect(secub().summary.es).toMatch(/frontend/i)
       expect(secub().role.en).toMatch(/team/i)
       expect(secub().summary.es).toMatch(/en equipo/i)
       expect(secub().summary.en).toMatch(/team/i)
@@ -146,7 +148,11 @@ describe('projects catalog', () => {
     it('leads with the live product and leaves the wireframes for last', () => {
       const sections = secub().gallery.map((image) => image.section)
 
-      expect(secub().phones).toHaveLength(5)
+      // A desktop-first platform: no mobile screens.
+      expect(secub().phones).toBeUndefined()
+      for (const removed of ['iconography', 'typography', 'text-fields', 'buttons']) {
+        expect(secub().gallery.some((image) => image.src.includes(removed))).toBe(false)
+      }
       expect(secub().gallery.find((image) => image.section === 'design')?.src).toBe(
         '/projects/secub/landing-full.webp',
       )
