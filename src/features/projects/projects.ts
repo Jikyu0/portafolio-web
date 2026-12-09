@@ -128,7 +128,7 @@ export const projects: Project[] = [
       es: 'Sistema de Evaluación Curricular Bonaventuriano: plataforma para medir y dar seguimiento a los resultados de aprendizaje, con dashboards por rol para administradores, vicerrectoría, decanos, directores de programa y docentes. El branding lo hice yo; el diseño UX/UI y el sistema de diseño se hicieron en equipo.',
       en: 'Bonaventuriano Curricular Evaluation System: a platform to measure and track learning outcomes, with role-based dashboards for admins, vice-rectors, deans, program directors and teachers. I created the branding; the UX/UI and design system were designed as a team.',
     },
-    tools: ['Figma', 'Affinity'],
+    tools: ['Figma', 'Affinity', 'React', 'TypeScript', 'Vite', 'Tailwind CSS', 'Material UI', 'Motion', 'Vitest'],
     accent: '#F7851F',
     cover: img('secub', 'cover'),
     gallery: [

@@ -129,6 +129,20 @@ describe('projects catalog', () => {
       expect(secub().summary.en).toMatch(/team/i)
     })
 
+    it('lists the design tools and the frontend stack from its repository', () => {
+      expect(secub().tools).toEqual([
+        'Figma',
+        'Affinity',
+        'React',
+        'TypeScript',
+        'Vite',
+        'Tailwind CSS',
+        'Material UI',
+        'Motion',
+        'Vitest',
+      ])
+    })
+
     it('leads with the live product and leaves the wireframes for last', () => {
       const sections = secub().gallery.map((image) => image.section)
 
