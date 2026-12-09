@@ -12,7 +12,7 @@ const imagePaths = (slug: string) => {
 }
 
 describe('projects catalog', () => {
-  it('includes the nine portfolio projects', () => {
+  it('includes the eight portfolio projects', () => {
     expect(projects.map((p) => p.slug)).toEqual([
       'menart',
       'raizar',
@@ -20,7 +20,6 @@ describe('projects catalog', () => {
       'secub',
       'nova',
       'dgtaliza',
-      'boxy',
       'cinthia-valenzuela',
       'goodheart',
     ])

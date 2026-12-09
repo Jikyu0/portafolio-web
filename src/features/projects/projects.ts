@@ -198,28 +198,6 @@ export const projects: Project[] = [
     ],
   },
   {
-    slug: 'boxy',
-    name: 'Boxy Express',
-    year: 2026,
-    category: 'ecommerce',
-    role: { es: 'Branding y e-commerce', en: 'Branding & E-commerce' },
-    summary: {
-      es: 'Tienda online de productos prácticos para el día a día: identidad de marca, tienda en Shopify y creativos de producto.',
-      en: 'Online store for practical everyday products: brand identity, Shopify store and product creatives.',
-    },
-    tools: ['Shopify', 'Affinity', 'Meta Ads'],
-    accent: '#1238C9',
-    cover: img('boxy', 'cover'),
-    gallery: [
-      { src: img('boxy', 'logo'), alt: { es: 'Logotipo de Boxy Express', en: 'Boxy Express logo' }, section: 'brand' },
-      { src: img('boxy', 'categories'), alt: { es: 'Categorías de productos de la tienda', en: 'Store product categories' }, section: 'design', kind: 'tile' },
-      { src: img('boxy', 'product-benefits'), alt: { es: 'Creativo de producto: beneficios', en: 'Product creative: benefits' }, section: 'design', kind: 'tile' },
-      { src: img('boxy', 'product-usage'), alt: { es: 'Creativo de producto: modo de uso', en: 'Product creative: how to use' }, section: 'design', kind: 'tile' },
-      { src: img('boxy', 'product-faq'), alt: { es: 'Creativo de producto: preguntas frecuentes', en: 'Product creative: FAQ' }, section: 'design', kind: 'tile' },
-      { src: img('boxy', 'categories-banner'), alt: { es: 'Banner de categorías', en: 'Categories banner' }, section: 'design' },
-    ],
-  },
-  {
     slug: 'cinthia-valenzuela',
     name: 'Cinthia Valenzuela',
     year: 2024,
