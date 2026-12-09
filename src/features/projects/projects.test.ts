@@ -106,17 +106,12 @@ describe('projects catalog', () => {
     expect(getProjectBySlug('goodheart')?.tools).toEqual(['React', 'TypeScript', 'Vite', 'CSS'])
   })
 
-  it('shows the current Menart app screens and admin panel, not the live restaurant menu', () => {
-    const names = getProjectBySlug('menart')!.gallery.map((image) => image.src.split('/').pop())
+  it('shows the current Menart app screens in the phone strip, plus the admin panel', () => {
+    const menart = getProjectBySlug('menart')!
 
-    expect(names).toEqual([
+    expect(menart.phones).toHaveLength(6)
+    expect(menart.gallery.map((image) => image.src.split('/').pop())).toEqual([
       'branding.webp',
-      'menu-fast-food.webp',
-      'menu-starters.webp',
-      'product-detail.webp',
-      'order-form.webp',
-      'order-whatsapp.webp',
-      'menu-drinks.webp',
       'admin-menu-style.webp',
       'landing.webp',
     ])

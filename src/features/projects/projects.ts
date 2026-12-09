@@ -64,15 +64,10 @@ export const projects: Project[] = [
     cover: img('menart', 'cover'),
     gallery: [
       { src: img('menart', 'branding'), alt: { es: 'Brand board de Menart: logo, colores y tipografía', en: 'Menart brand board: logo, colors and typography' }, section: 'brand' },
-      { src: img('menart', 'menu-fast-food'), alt: { es: 'Menú de comida rápida con categorías y subcategorías', en: 'Fast food menu with categories and subcategories' }, section: 'design', kind: 'tile' },
-      { src: img('menart', 'menu-starters'), alt: { es: 'Sección de entradas del menú', en: 'Starters section of the menu' }, section: 'design', kind: 'tile' },
-      { src: img('menart', 'product-detail'), alt: { es: 'Detalle del producto con notas para la cocina', en: 'Product detail with notes for the kitchen' }, section: 'design', kind: 'tile' },
-      { src: img('menart', 'order-form'), alt: { es: 'Pedido: datos de entrega y número de mesa', en: 'Order: delivery details and table number' }, section: 'design', kind: 'tile' },
-      { src: img('menart', 'order-whatsapp'), alt: { es: 'Pedido listo para enviar por WhatsApp', en: 'Order ready to send via WhatsApp' }, section: 'design', kind: 'tile' },
-      { src: img('menart', 'menu-drinks'), alt: { es: 'Sección de bebidas con el carrito activo', en: 'Drinks section with the active cart' }, section: 'design', kind: 'tile' },
       { src: img('menart', 'admin-menu-style'), alt: { es: 'Panel de administración: personalización del menú con vista previa en tiempo real', en: 'Admin panel: menu customization with a real-time preview' }, section: 'design' },
       { src: img('menart', 'landing'), alt: { es: 'Landing page de Menart en producción', en: 'Menart landing page in production' }, section: 'showcase' },
     ],
+    phones: phones('menart', 6),
     liveUrl: 'https://menart.app',
   },
   {
