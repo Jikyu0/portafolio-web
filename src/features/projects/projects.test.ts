@@ -117,6 +117,30 @@ describe('projects catalog', () => {
     ])
   })
 
+  describe('SECUB', () => {
+    const secub = () => getProjectBySlug('secub')!
+
+    it('credits the branding as individual work and the design as a team effort', () => {
+      expect(secub().role.es).toMatch(/branding propio/i)
+      expect(secub().role.en).toMatch(/branding by me/i)
+      expect(secub().role.es).toMatch(/en equipo/i)
+      expect(secub().role.en).toMatch(/team/i)
+      expect(secub().summary.es).toMatch(/en equipo/i)
+      expect(secub().summary.en).toMatch(/team/i)
+    })
+
+    it('leads with the live product and leaves the wireframes for last', () => {
+      const sections = secub().gallery.map((image) => image.section)
+
+      expect(secub().phones).toHaveLength(5)
+      expect(secub().gallery.find((image) => image.section === 'design')?.src).toBe(
+        '/projects/secub/landing-full.webp',
+      )
+      expect(sections.at(-1)).toBe('process')
+      expect(sections.indexOf('process')).toBeGreaterThan(sections.lastIndexOf('design'))
+    })
+  })
+
   it('returns undefined for an unknown slug', () => {
     expect(getProjectBySlug('does-not-exist')).toBeUndefined()
   })
