@@ -109,7 +109,7 @@ describe('projects catalog', () => {
   it('shows the current Menart app screens in the phone strip, plus the admin panel', () => {
     const menart = getProjectBySlug('menart')!
 
-    expect(menart.phones).toHaveLength(6)
+    expect(menart.phones).toHaveLength(5)
     expect(menart.gallery.map((image) => image.src.split('/').pop())).toEqual([
       'branding.webp',
       'admin-menu-style.webp',

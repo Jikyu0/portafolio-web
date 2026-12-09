@@ -67,7 +67,7 @@ export const projects: Project[] = [
       { src: img('menart', 'admin-menu-style'), alt: { es: 'Panel de administración: personalización del menú con vista previa en tiempo real', en: 'Admin panel: menu customization with a real-time preview' }, section: 'design' },
       { src: img('menart', 'landing'), alt: { es: 'Landing page de Menart en producción', en: 'Menart landing page in production' }, section: 'showcase' },
     ],
-    phones: phones('menart', 6),
+    phones: phones('menart', 5),
     liveUrl: 'https://menart.app',
   },
   {
