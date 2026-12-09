@@ -106,6 +106,22 @@ describe('projects catalog', () => {
     expect(getProjectBySlug('goodheart')?.tools).toEqual(['React', 'TypeScript', 'Vite', 'CSS'])
   })
 
+  it('shows the current Menart app screens and admin panel, not the live restaurant menu', () => {
+    const names = getProjectBySlug('menart')!.gallery.map((image) => image.src.split('/').pop())
+
+    expect(names).toEqual([
+      'branding.webp',
+      'menu-fast-food.webp',
+      'menu-starters.webp',
+      'product-detail.webp',
+      'order-form.webp',
+      'order-whatsapp.webp',
+      'menu-drinks.webp',
+      'admin-menu-style.webp',
+      'landing.webp',
+    ])
+  })
+
   it('returns undefined for an unknown slug', () => {
     expect(getProjectBySlug('does-not-exist')).toBeUndefined()
   })
