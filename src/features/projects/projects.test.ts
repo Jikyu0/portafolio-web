@@ -165,6 +165,25 @@ describe('projects catalog', () => {
     })
   })
 
+  describe('NOVA', () => {
+    const nova = () => getProjectBySlug('nova')!
+
+    it('presents the simulated home as an installable tablet app', () => {
+      expect(nova().summary.es).toMatch(/PWA/)
+      expect(nova().summary.en).toMatch(/PWA/)
+      expect(nova().tools).toEqual(
+        expect.arrayContaining(['React', 'TypeScript', 'Zustand', 'Vitest', 'PWA']),
+      )
+    })
+
+    it('shows the dashboard first and then its apps side by side', () => {
+      const [first, ...rest] = nova().gallery
+
+      expect(first.src).toBe('/projects/nova/home.webp')
+      expect(rest.filter((image) => image.kind === 'screen')).toHaveLength(6)
+    })
+  })
+
   it('returns undefined for an unknown slug', () => {
     expect(getProjectBySlug('does-not-exist')).toBeUndefined()
   })
