@@ -34,13 +34,13 @@ describe('groupGallery', () => {
     const [chapter] = groupGallery([
       image('screen-a', 'design', 'screen'),
       image('screen-b', 'design', 'screen'),
-      image('wire-a', 'design', 'thumb'),
-      image('wire-b', 'design', 'thumb'),
+      image('phone-a', 'design', 'tile'),
+      image('phone-b', 'design', 'tile'),
     ])
 
     expect(chapter.blocks).toMatchObject([
       { type: 'tiles', kind: 'screen', images: [{ src: 'screen-a' }, { src: 'screen-b' }] },
-      { type: 'tiles', kind: 'thumb', images: [{ src: 'wire-a' }, { src: 'wire-b' }] },
+      { type: 'tiles', kind: 'tile', images: [{ src: 'phone-a' }, { src: 'phone-b' }] },
     ])
   })
 

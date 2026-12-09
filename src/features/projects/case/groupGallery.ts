@@ -38,5 +38,5 @@ export function groupGallery(gallery: ProjectImage[]): GalleryChapter[] {
 }
 
 function toGridKind(kind: ProjectImage['kind']): GridKind | undefined {
-  return kind === 'tile' || kind === 'screen' || kind === 'thumb' ? kind : undefined
+  return kind === 'tile' || kind === 'screen' ? kind : undefined
 }

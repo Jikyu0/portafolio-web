@@ -15,12 +15,6 @@ const GRID_LAYOUT: Record<GridKind, { grid: string; image: string; caption: stri
     image: 'w-full rounded-2xl shadow-xl shadow-ink/10 ring-1 ring-ink/5',
     caption: 'mt-3 text-sm text-ink/60',
   },
-  thumb: {
-    grid: 'grid grid-cols-2 gap-4 md:grid-cols-3 md:gap-6 lg:grid-cols-5',
-    // Compact grid (5 per row on large screens). Same frame for every thumbnail, so tall and wide sketches line up.
-    image: 'aspect-[4/3] w-full rounded-xl object-cover object-top ring-1 ring-ink/10',
-    caption: 'mt-2 text-xs text-ink/60',
-  },
 }
 
 function GalleryImage({ image, lang, url }: { image: ProjectImage; lang: Language; url?: string }) {
