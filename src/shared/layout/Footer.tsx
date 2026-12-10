@@ -23,7 +23,7 @@ export function Footer() {
       <Magnetic strength={0.15}>
         <a
           href={`mailto:${contact.email}`}
-          className="mt-8 inline-block font-display text-[clamp(1.5rem,5vw,2.5rem)] underline decoration-lavender decoration-1 underline-offset-8 hover:text-lavender"
+          className="mt-8 inline-block text-[clamp(1.125rem,4vw,1.75rem)] font-medium break-all underline decoration-lavender decoration-1 underline-offset-8 hover:text-lavender"
         >
           {contact.email}
         </a>
