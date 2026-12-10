@@ -41,7 +41,7 @@ describe('projects catalog', () => {
     expect(getProjectBySlug('voyako')?.name).toBe('Voyako')
   })
 
-  it('links Goodheart to its GitHub repository and GitHub Pages demo', () => {
+  it('links Goodheart to its GitHub repository and live store', () => {
     const goodheart = getProjectBySlug('goodheart')
     expect(goodheart?.repoUrl).toBe('https://github.com/Jikyu0/Good-heart')
     expect(goodheart?.liveUrl).toBe('https://good-heart.vercel.app/')
