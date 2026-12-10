@@ -102,7 +102,16 @@ describe('projects catalog', () => {
   })
 
   it('lists the Goodheart stack used in its repository', () => {
-    expect(getProjectBySlug('goodheart')?.tools).toEqual(['React', 'TypeScript', 'Vite', 'CSS'])
+    expect(getProjectBySlug('goodheart')?.tools).toEqual([
+      'React',
+      'TypeScript',
+      'Vite',
+      'Tailwind CSS',
+      'Zustand',
+      'Motion',
+      'i18next',
+      'Vitest',
+    ])
   })
 
   it('shows the current Menart app screens in the phone strip, plus the admin panel', () => {
@@ -181,6 +190,20 @@ describe('projects catalog', () => {
       expect(first.src).toBe('/projects/nova/home.webp')
       expect(rest.filter((image) => image.kind === 'screen')).toHaveLength(6)
     })
+  })
+
+  it('shows the rebuilt Goodheart store flow, from home to order confirmation', () => {
+    const goodheart = getProjectBySlug('goodheart')!
+
+    expect(goodheart.summary.es).toMatch(/IA/)
+    expect(goodheart.gallery.map((image) => image.src.split('/').pop())).toEqual([
+      'store-home.webp',
+      'store-shop.webp',
+      'store-product.webp',
+      'store-bag.webp',
+      'store-checkout.webp',
+      'store-confirmation.webp',
+    ])
   })
 
   it('returns undefined for an unknown slug', () => {
