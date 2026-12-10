@@ -2,6 +2,7 @@ import { Float, PerformanceMonitor } from '@react-three/drei'
 import { Canvas, useFrame } from '@react-three/fiber'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { ExtrudeGeometry, MathUtils, Shape, type Group } from 'three'
+import { createStarLayout } from './sparkleLayout'
 import { useAdaptiveQuality } from './useAdaptiveQuality'
 
 const COLORS = ['#a78bea', '#c8d63b', '#d9ccf7', '#a78bea', '#c8d63b']
@@ -29,31 +30,12 @@ function createSparkleGeometry() {
   return geometry
 }
 
-/** Deterministic pseudo-random numbers so the layout is stable between renders. */
-function seeded(seed: number) {
-  let value = seed
-  return () => {
-    value = (value * 16807) % 2147483647
-    return (value - 1) / 2147483646
-  }
-}
-
 function createStars() {
-  const random = seeded(7)
-  return Array.from({ length: STAR_COUNT }, (_, i) => {
-    const x = (random() - 0.5) * 18
-    const y = (random() - 0.5) * 10
-    // Keep the center clearer so the name stays readable.
-    const z = Math.abs(x) < 4 && Math.abs(y) < 2 ? -4 - random() * 3 : (random() - 0.5) * 6
-    return {
-      id: i,
-      position: [x, y, z] as [number, number, number],
-      scale: 0.15 + random() * 0.45,
-      rotation: random() * Math.PI,
-      color: COLORS[i % COLORS.length],
-      speed: 0.8 + random() * 1.4,
-    }
-  })
+  return createStarLayout(STAR_COUNT).map((star, i) => ({
+    ...star,
+    id: i,
+    color: COLORS[i % COLORS.length],
+  }))
 }
 
 function Sparkles() {
