@@ -9,9 +9,12 @@ const REFERENCE_ASPECT = 16 / 9
 /**
  * Screen area covered by the hero copy (eyebrow, name, roles, description), in
  * normalized screen coordinates where the visible frame spans -1..1 on each axis.
- * Slightly larger than the copy itself, so star tips and the floating motion stay clear.
+ * Measured on a 1440px wide hero, where the name spans about ±0.6 horizontally.
  */
-const TEXT_AREA = { x: 0.5, y: 0.55 }
+const TEXT_AREA = { x: 0.6, y: 0.55 }
+
+/** Extra room, in scene units, for the floating motion and the pointer parallax. */
+const MOTION_MARGIN = 0.5
 
 export interface StarLayout {
   position: Vec3
@@ -28,10 +31,16 @@ export function projectToScreen([x, y, z]: Vec3): { x: number; y: number } {
   return { x: x / halfWidth + 0, y: y / halfHeight + 0 }
 }
 
-/** True when a star at this position would render behind the hero text. */
-export function isBehindHeroText(position: Vec3): boolean {
+/**
+ * True when any part of a star would render behind the hero text. `scale` is the
+ * star's radius in scene units (the sparkle geometry has radius 1).
+ */
+export function isBehindHeroText(position: Vec3, scale = 0): boolean {
   const screen = projectToScreen(position)
-  return Math.abs(screen.x) < TEXT_AREA.x && Math.abs(screen.y) < TEXT_AREA.y
+  const reach = projectToScreen([scale + MOTION_MARGIN, scale + MOTION_MARGIN, position[2]])
+  return (
+    Math.abs(screen.x) - reach.x < TEXT_AREA.x && Math.abs(screen.y) - reach.y < TEXT_AREA.y
+  )
 }
 
 /** Deterministic pseudo-random numbers so the layout is stable between renders. */
@@ -59,7 +68,7 @@ export function createStarLayout(count: number, seed = 7): StarLayout[] {
       rotation: random() * Math.PI,
       speed: 0.8 + random() * 1.4,
     }
-    if (!isBehindHeroText(position)) stars.push(star)
+    if (!isBehindHeroText(position, star.scale)) stars.push(star)
   }
 
   return stars

@@ -12,8 +12,16 @@ describe('createStarLayout', () => {
 
   it('keeps every star out of the area behind the name and the hero copy', () => {
     for (const star of createStarLayout(26)) {
-      expect(isBehindHeroText(star.position), JSON.stringify(star.position)).toBe(false)
+      expect(isBehindHeroText(star.position, star.scale), JSON.stringify(star)).toBe(false)
     }
+  })
+})
+
+describe('isBehindHeroText', () => {
+  it('counts a big star whose tips reach the text, even if its centre is outside', () => {
+    const justOutside: [number, number, number] = [5.5, 0, 0]
+    expect(isBehindHeroText(justOutside, 0.1)).toBe(false)
+    expect(isBehindHeroText(justOutside, 0.6)).toBe(true)
   })
 })
 
