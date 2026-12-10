@@ -4,6 +4,7 @@ import { Link, useLocation, useOutlet } from 'react-router'
 import { CustomCursor } from '../cursor/CustomCursor'
 import { Magnetic } from '../cursor/Magnetic'
 import { LanguageSwitch } from '../ui/LanguageSwitch'
+import { Footer } from './Footer'
 import { MobileMenu } from './MobileMenu'
 import { PageTransition } from './PageTransition'
 import { useRouteScroll } from './useRouteScroll'
@@ -51,12 +52,7 @@ export function RootLayout() {
         <AnimatePresence mode="wait" initial={false} onExitComplete={onPageExitComplete}>
           <PageTransition key={pathname}>
             <main>{outlet}</main>
-            <footer id="contact" className="px-6 py-24 text-center md:px-12">
-              <p className="font-display text-[clamp(3rem,13vw,6rem)] leading-tight text-lavender">
-                {t('footer.thanks')}
-              </p>
-              <p className="mt-6 text-sm text-ink/60">{t('footer.madeBy')}</p>
-            </footer>
+            <Footer />
           </PageTransition>
         </AnimatePresence>
       </MotionConfig>
