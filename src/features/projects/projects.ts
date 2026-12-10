@@ -240,7 +240,7 @@ export const projects: Project[] = [
       { src: img('goodheart', 'store-checkout'), alt: { es: 'Checkout simulado con validación de tarjeta', en: 'Simulated checkout with card validation' }, section: 'design', kind: 'screen' },
       { src: img('goodheart', 'store-confirmation'), alt: { es: 'Confirmación del pedido con número y entrega estimada', en: 'Order confirmation with number and estimated delivery' }, section: 'design', kind: 'screen' },
     ],
-    liveUrl: 'https://jikyu0.github.io/Good-heart/',
+    liveUrl: 'https://good-heart.vercel.app/',
     repoUrl: 'https://github.com/Jikyu0/Good-heart',
   },
 ]
